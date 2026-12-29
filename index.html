@@ -191,9 +191,10 @@
             display: inline-flex; align-items: center; gap: 0.5rem;
             font-size: 0.85rem !important; color: rgba(255,255,255,0.85) !important;
             text-transform: none !important; letter-spacing: 0 !important;
-            white-space: nowrap;
+            white-space: nowrap; vertical-align: middle;
             transition: color var(--dur-fast) var(--ease);
         }
+        .nav__links li { display: flex; align-items: center; }
         .nav__phone:hover { color: var(--amber-light) !important; }
         .nav__phone svg { width: 14px; height: 14px; flex-shrink: 0; }
         /* LAPTOP: a slightly larger menu bar (about 10%) so it holds its own next to the hero, which scales up on big screens. Phones unchanged. */
@@ -210,7 +211,7 @@
         }
         .hero__contact {
             margin-top: 1.25rem; font-size: clamp(0.85rem, 0.5rem + 0.4vw, 1rem);
-            color: rgba(255,255,255,0.72); letter-spacing: 0.02em;
+            color: rgba(255,255,255,0.88); letter-spacing: 0.02em;
         }
         .hero__contact a {
             white-space: nowrap;
@@ -245,25 +246,8 @@
             background: var(--navy);
             overflow: hidden;
         }
-        .hero__bg {
-            position: absolute; inset: 0; opacity: 0.08;
-            background:
-                radial-gradient(circle at 20% 80%, var(--amber) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, var(--amber-light) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, var(--navy-light) 0%, transparent 70%);
-        }
-        .hero__pattern {
-            position: absolute; inset: 0; opacity: 0.03;
-            background-image:
-                linear-gradient(30deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff),
-                linear-gradient(150deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff),
-                linear-gradient(30deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff),
-                linear-gradient(150deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff),
-                linear-gradient(60deg, rgba(255,255,255,0.5) 25%, transparent 25.5%, transparent 75%, rgba(255,255,255,0.5) 75%),
-                linear-gradient(60deg, rgba(255,255,255,0.5) 25%, transparent 25.5%, transparent 75%, rgba(255,255,255,0.5) 75%);
-            background-size: 80px 140px;
-            background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
-        }
+        /* Hand-painted navy planes. Decorative only: the flat navy behind it is what shows if the picture is slow. */
+        .hero__art img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
         .hero__inner {
             position: relative;
             width: 100%;
@@ -293,7 +277,7 @@
         .hero__title-sub {
             display: block;
             font-size: clamp(1.1rem, 0.5rem + 1vw, 1.7rem);
-            font-weight: 500; color: rgba(255,255,255,0.75);
+            font-weight: 500; color: rgba(255,255,255,0.85);
             margin-top: 0.5em; line-height: 1.4;
         }
         .hero__cta {
@@ -321,15 +305,6 @@
             width: clamp(260px, 120px + 21vw, 520px); /* 380 on a 1240 screen, about 480 on a 16-inch MacBook */
             aspect-ratio: 1122 / 1402;
         }
-        .hero__photo-frame::before {
-            content: '';
-            position: absolute;
-            inset: -4px; /* was 8px: thinner frame */
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--amber) 0%, rgba(196,154,108,0.2) 50%, var(--amber-light) 100%);
-            opacity: 0.4;
-            z-index: 0;
-        }
         .hero__photo {
             position: relative;
             display: block;
@@ -342,20 +317,6 @@
         }
         .hero__photo-accent {
             display: none;
-        }
-
-        .hero__scroll {
-            position: absolute; bottom: 2rem; left: 0; right: 0;
-            width: max-content; margin-inline: auto;
-            color: rgba(255,255,255,0.3); font-size: 0.7rem;
-            text-transform: uppercase; letter-spacing: 0.15em;
-            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-            opacity: 0; animation: fadeUp 0.6s var(--ease) 0.8s forwards;
-        }
-        .hero__scroll-line {
-            width: 1px; height: 40px;
-            background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
-            animation: scrollPulse 2s infinite;
         }
 
         /* SECTIONS */
@@ -636,7 +597,6 @@
 
         /* ANIMATIONS */
         @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes scrollPulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
         /* Sections no longer fade in on scroll: content is simply there. Motion is kept for the hero, photo and FAQ. */
         .reveal, .reveal.visible { opacity: 1; transform: none; }
 
@@ -704,7 +664,6 @@
             .hero__contact { text-align: center; }
             .hero__contact-sep { display: none; }
             .hero__contact a { display: table; margin: 0.45rem auto 0; }
-            .hero__scroll { display: none; }
         }
         @media (max-width: 760px) {
             .nav__cta { padding: 0.5rem 0.95rem; font-size: 0.76rem !important; }
@@ -805,8 +764,10 @@
 
     <!-- HERO -->
     <header class="hero" id="hero">
-        <div class="hero__bg" aria-hidden="true"></div>
-        <div class="hero__pattern" aria-hidden="true"></div>
+        <picture class="hero__art" aria-hidden="true">
+            <source media="(max-width: 768px)" srcset="img/hero-brush-phone.webp" type="image/webp">
+            <img src="img/hero-brush-1600.webp" srcset="img/hero-brush-1600.webp 1600w, img/hero-brush-2400.webp 2400w" sizes="100vw" alt="" width="1600" height="960" decoding="async">
+        </picture>
         <div class="hero__inner">
             <div class="hero__content">
                 <h1 class="hero__title">
@@ -835,10 +796,6 @@
                     <div class="hero__photo-accent" aria-hidden="true"></div>
                 </div>
             </div>
-        </div>
-        <div class="hero__scroll" aria-hidden="true">
-            <span>Scroll</span>
-            <div class="hero__scroll-line"></div>
         </div>
     </header>
 
