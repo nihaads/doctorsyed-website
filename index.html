@@ -501,6 +501,33 @@
             .services__groups { order: 1; }
             .services__outro { order: 2; border-top: none; padding-top: 1rem; margin-top: 0.5rem; }
         }
+        /* Painted figures (same hand as the patient handouts). One scene per card: heading across the top, conditions as a plain list on the left, figure standing on the card's bottom edge. */
+        .service-group {
+            padding: 0; overflow: hidden; background: #F5ECDF; border-color: #EADFCE; min-height: 19.5rem;
+            display: grid; grid-template-columns: minmax(0, 1fr) 10.75rem; grid-template-rows: auto 1fr;
+        }
+        .service-head { grid-area: 1 / 1 / 2 / 3; padding: 1.5rem 1.4rem 0; }
+        .service-group .service-head p { margin-bottom: 0; line-height: 1.45; }
+        .service-group h3 .amp { color: var(--amber); }
+        .service-group .service-tags { grid-area: 2 / 1; display: block; padding: 0.95rem 0 1.4rem 1.4rem; }
+        .service-tags li { background: none; border-radius: 0; padding: 0; font-size: 1rem; line-height: 1.75; white-space: nowrap; }
+        .service-art { grid-area: 2 / 2; display: flex; align-items: flex-end; justify-content: center; padding-right: 0.6rem; }
+        .service-art img { display: block; width: 100%; height: auto; max-height: 12.5rem; object-fit: contain; object-position: 50% 100%; }
+        /* Table, bench, fence and the group of three run right to the edge of the card */
+        :is(.service-group--longterm, .service-group--mental, .service-group--men, .service-group--women) .service-art { padding-right: 0; }
+        @media (max-width: 385px) { .service-group--children .service-art img { max-height: 10.25rem; object-position: 100% 100%; } } /* keeps clear of "Growth & development" on small phones */
+        /* The figure rises into place as its card arrives */
+        .js-tags .service-art img { opacity: 0; transform: translate3d(0, 22px, 0); }
+        .js-tags .arrived .service-art img { opacity: 1; transform: none; transition: opacity 0.5s var(--ease), transform var(--dur-slow) var(--ease); }
+        @media (min-width: 1000px) {
+            .service-group { padding: 0; grid-template-columns: minmax(0, 1fr) 46%; min-height: 18.5rem; }
+            .service-head { grid-area: 1 / 1; padding: 2.1rem 0 0 2.1rem; }
+            .service-group .service-tags { padding: 0.9rem 0 1.9rem 2.1rem; }
+            .service-group .service-tags li { font-size: 1rem; padding: 0; }
+            .service-art { grid-area: 1 / 2 / 3 / 3; }
+            .service-art img { max-height: none; }
+        }
+
             .service-group h3 { font-size: 1.55rem; }
             .services__outro { border-top: none; padding-top: 1rem; }
         }
@@ -876,22 +903,30 @@
             <p class="services__outro">The list isn&rsquo;t the limit. Ask about anything, and if it needs a specialist, he&rsquo;ll point you to the right one.</p>
             </div>
             <div class="services__groups">
-                <div class="service-group"><h3>Everyday concerns</h3><p>The things that bring most people in.</p>
-                    <ul class="service-tags"><li>Infections</li><li>Skin problems</li><li>Aches &amp; pains</li><li>Headaches</li><li>Allergies</li></ul></div>
-                <div class="service-group"><h3>Long-term conditions</h3><p>Regular reviews, and a plan you understand.</p>
-                    <ul class="service-tags"><li>Diabetes</li><li>High blood pressure</li><li>Cholesterol</li><li>Asthma &amp; COPD</li><li>Thyroid</li><li>Arthritis</li></ul></div>
-                <div class="service-group"><h3>Mental health</h3><p>If it&rsquo;s weighing on you, bring it up.</p>
-                    <ul class="service-tags"><li>Anxiety</li><li>Depression</li><li>Insomnia</li><li>Stress</li></ul></div>
-                <div class="service-group"><h3>Prevention <span class="amp">&amp;</span> lifestyle</h3><p>Small changes, made early, that add up.</p>
-                    <ul class="service-tags"><li>Cancer screening</li><li>Immunizations</li><li>Heart health</li><li>Sexual health</li><li>Quitting smoking</li></ul></div>
-                <div class="service-group"><h3>Women&rsquo;s health</h3><p>From contraception to menopause.</p>
-                    <ul class="service-tags"><li>Pap tests</li><li>Contraception</li><li>Prenatal care</li><li>Menopause</li></ul></div>
-                <div class="service-group"><h3>Men&rsquo;s health</h3><p>The checkups that tend to get put off.</p>
-                    <ul class="service-tags"><li>Prostate health</li><li>Erectile dysfunction</li><li>Testosterone</li></ul></div>
-                <div class="service-group"><h3>Babies <span class="amp">&amp;</span> children</h3><p>From the first weeks onwards.</p>
-                    <ul class="service-tags"><li>Well-baby visits</li><li>Childhood vaccines</li><li>Growth &amp; development</li></ul></div>
-                <div class="service-group"><h3>Older adults</h3><p>Staying well and independent.</p>
-                    <ul class="service-tags"><li>Medication reviews</li><li>Memory concerns</li><li>Falls prevention</li></ul></div>
+                <div class="service-group service-group--everyday"><div class="service-head"><h3>Everyday concerns</h3><p>The things that bring most people in.</p></div>
+                    <ul class="service-tags"><li>Infections</li><li>Skin problems</li><li>Aches &amp; pains</li><li>Headaches</li><li>Allergies</li></ul>
+                    <div class="service-art" aria-hidden="true"><img src="img/services-everyday.webp" alt="" width="501" height="499" loading="lazy" decoding="async"></div></div>
+                <div class="service-group service-group--longterm"><div class="service-head"><h3>Long-term conditions</h3><p>Regular reviews, and a plan you understand.</p></div>
+                    <ul class="service-tags"><li>Diabetes</li><li>High blood pressure</li><li>Cholesterol</li><li>Asthma &amp; COPD</li><li>Thyroid</li><li>Arthritis</li></ul>
+                    <div class="service-art" aria-hidden="true"><img src="img/services-longterm.webp" alt="" width="512" height="497" loading="lazy" decoding="async"></div></div>
+                <div class="service-group service-group--mental"><div class="service-head"><h3>Mental health</h3><p>If it&rsquo;s weighing on you, bring it up.</p></div>
+                    <ul class="service-tags"><li>Anxiety</li><li>Depression</li><li>Insomnia</li><li>Stress</li></ul>
+                    <div class="service-art" aria-hidden="true"><img src="img/services-mental.webp" alt="" width="512" height="489" loading="lazy" decoding="async"></div></div>
+                <div class="service-group service-group--prevention"><div class="service-head"><h3>Prevention <span class="amp">&amp;</span> lifestyle</h3><p>Small changes, made early, that add up.</p></div>
+                    <ul class="service-tags"><li>Cancer screening</li><li>Immunizations</li><li>Heart health</li><li>Sexual health</li><li>Quitting smoking</li></ul>
+                    <div class="service-art" aria-hidden="true"><img src="img/services-prevention.webp" alt="" width="424" height="501" loading="lazy" decoding="async"></div></div>
+                <div class="service-group service-group--women"><div class="service-head"><h3>Women&rsquo;s health</h3><p>From contraception to menopause.</p></div>
+                    <ul class="service-tags"><li>Pap tests</li><li>Contraception</li><li>Prenatal care</li><li>Menopause</li></ul>
+                    <div class="service-art" aria-hidden="true"><img src="img/services-women.webp" alt="" width="512" height="473" loading="lazy" decoding="async"></div></div>
+                <div class="service-group service-group--men"><div class="service-head"><h3>Men&rsquo;s health</h3><p>The checkups that tend to get put off.</p></div>
+                    <ul class="service-tags"><li>Prostate health</li><li>Erectile dysfunction</li><li>Testosterone</li></ul>
+                    <div class="service-art" aria-hidden="true"><img src="img/services-men.webp" alt="" width="512" height="501" loading="lazy" decoding="async"></div></div>
+                <div class="service-group service-group--children"><div class="service-head"><h3>Babies <span class="amp">&amp;</span> children</h3><p>From the first weeks onwards.</p></div>
+                    <ul class="service-tags"><li>Well-baby visits</li><li>Childhood vaccines</li><li>Growth &amp; development</li></ul>
+                    <div class="service-art" aria-hidden="true"><img src="img/services-children.webp" alt="" width="425" height="505" loading="lazy" decoding="async"></div></div>
+                <div class="service-group service-group--older"><div class="service-head"><h3>Older adults</h3><p>Staying well and independent.</p></div>
+                    <ul class="service-tags"><li>Medication reviews</li><li>Memory concerns</li><li>Falls prevention</li></ul>
+                    <div class="service-art" aria-hidden="true"><img src="img/services-older.webp" alt="" width="464" height="499" loading="lazy" decoding="async"></div></div>
             </div>
         </div>
     </section>
