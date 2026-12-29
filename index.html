@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Stops Safari's Adaptive Dark Mode (and Chrome's auto dark) repainting the site: it was turning the name in the menu dark on navy -->
-    <meta name="color-scheme" content="only light">
+    <!-- The site has its own dark version, so Safari's Adaptive Dark Mode leaves it alone (it had been turning the name in the menu dark on navy) -->
+    <meta name="color-scheme" content="light dark">
     <title>Family Doctor in Whitby Accepting Patients | Dr. Nihaad Syed</title>
     <meta name="description" content="Dr. Nihaad Syed is a family doctor in Whitby, Ontario, now accepting new patients. Comprehensive family medicine for all ages at the Whitby Clinic, Durham Region.">
     <meta name="keywords" content="family doctor Whitby, family doctor accepting new patients Whitby, family doctor Durham Region, Dr. Syed Whitby, Dr. Nihaad Syed">
@@ -105,7 +105,7 @@
 
     <style>
         :root {
-            color-scheme: only light;
+            color-scheme: light dark;
             --navy: #1B2A3D;
             --navy-light: #2A3F57;
             --navy-dark: #111D2B;
@@ -723,6 +723,22 @@
         .hero__cta:active, .nav__cta:active { transform: scale(0.97); transition-duration: 0.1s; }
         .about__credential:focus-visible::after { opacity: 1; }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+        /* DARK MODE: follows the visitor's device. Blue belongs to the hero, which is the same in both. Everything cream becomes warm charcoal,
+           and sections still alternate brushed and plain, so each one reads as its own page. */
+        @media (prefers-color-scheme: dark) {
+            :root { --warm-white: #191715; --charcoal: #EFE9DF; --charcoal-light: #D6CFC4; --text-muted: #ABA398; --border-light: #3B3530; --amber-text: #D4B08C; }
+            .about, .services, .closing { background-color: #2A2724; background-image: url(img/charcoal-brush.webp); }
+            .section__heading, .about__credential, .about__languages strong, .about__quote, .services__outro, .clinic__info-value a { color: #FAF7F2; }
+            .about__credential, .about__quote { background: #1F1C19; }
+            .about__quote { box-shadow: none; }
+            .clinic__info-icon { background: #2A2724; color: var(--amber-light); }
+            .clinic__info-value a { border-color: rgba(212,176,140,0.45); }
+            .roof__building { margin: 0 0 1.25rem; }
+            .roof__building img { border-radius: 24px; filter: brightness(0.92); }
+            .clinic__map iframe { filter: invert(0.9) hue-rotate(180deg); }
+            .service-group { background: #E6D8C3; border-color: #E6D8C3; box-shadow: 0 -6px 24px rgba(0,0,0,0.28); }
+            .service-group p { color: #43413E; }
+        }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
             .reveal { opacity: 1; transform: none; }
