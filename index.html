@@ -109,7 +109,7 @@
             --amber: #C49A6C;
             --amber-light: #D4B08C;
             --amber-soft: #E8D5BF;
-            --amber-text: #8C6A3E; /* deeper amber for small text on cream: 4.6:1 contrast */
+            --amber-text: #866539; /* deeper amber for small text on cream: 4.6:1 contrast */
             --sage: #8FAA8C;
             --cream: #FAF7F2;
             --cream-dark: #F0EBE3;
@@ -333,8 +333,12 @@
         }
         .divider { width: 50px; height: 1px; background: var(--amber); margin: 0 0 2rem; }
 
+        /* Brushed cream: the hero's brushwork, cream on cream. The picture is mirrored top to bottom so it repeats without a seam.
+           Used on About, Services and the closing stretch (FAQ and sign-up box) only; Under one roof and Find us stay plain. */
+        .about, .services, .closing {
+            background: var(--cream) url(img/cream-brush.webp) center top / max(100%, 1200px) auto repeat-y;
+        }
         /* ABOUT */
-        .about { background: var(--cream); }
         .about__grid { max-width: var(--content-narrow); margin: 0 auto; }
         .about__text p { font-size: 1.05rem; line-height: 1.85; color: var(--charcoal-light); margin-bottom: 1.5rem; }
         .about__credentials { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; margin-bottom: 2rem; }
@@ -413,7 +417,6 @@
         @media (min-width: 761px) { .roof__building { margin: -3rem 2rem 1rem; } }
 
         /* SERVICES */
-        .services { background: var(--cream); }
         .services__intro { max-width: var(--content-narrow); margin-bottom: 2.5rem; }
         .services__intro p { font-size: 1.1rem; line-height: 1.8; color: var(--charcoal-light); }
         /* every card the height of the tallest (phones and laptops), so at the end of the list the pile settles evenly instead of taller cards poking out above the last one */
@@ -538,7 +541,6 @@
         .clinic__parking svg { flex-shrink: 0; color: var(--amber); }
 
         /* FAQ */
-        .faq { background: var(--cream); }
         .faq__container { max-width: var(--content-narrow); margin: 0 auto; }
         .faq__panel { padding-top: clamp(1.25rem, 3vw, 2rem); padding-bottom: clamp(1rem, 3vw, 1.75rem); }
         .faq__item { border-bottom: 1px solid rgba(255,255,255,0.1); }
@@ -557,7 +559,7 @@
         .faq__item.active .faq__answer p { padding-bottom: 1.5rem; }
 
         /* CTA BAND */
-        .cta-wrap { background: var(--cream); padding: 0 1.5rem 1.5rem; }
+        .cta-wrap { padding: 0 1.5rem 1.5rem; }
         .cta-band { padding: var(--section-pad) 1.5rem; background: var(--navy); text-align: center; position: relative; overflow: hidden; border-radius: 28px; max-width: calc(var(--content-max) + 6rem); margin: 0 auto; }
         .cta-band__bg {
             position: absolute; inset: 0; opacity: 0.06;
@@ -566,8 +568,8 @@
         }
         .cta-band__watermark {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            font-family: var(--font-display); font-style: italic; font-size: 20rem; line-height: 1;
-            color: var(--amber); opacity: 0.05; pointer-events: none; user-select: none;
+            font-family: var(--font-display); font-weight: 400; letter-spacing: -0.03em; white-space: nowrap; font-size: 20rem; line-height: 1;
+            color: var(--cream); opacity: 0.045; pointer-events: none; user-select: none;
         }
         .cta-band__content { position: relative; max-width: 600px; margin: 0 auto; }
         .cta-band h2 {
@@ -584,9 +586,10 @@
         }
         .footer__brand { display: flex; align-items: flex-start; gap: 1.25rem; }
         .footer__monogram {
-            font-family: var(--font-display); font-style: italic; font-weight: 500;
-            font-size: 2.2rem; line-height: 1; color: var(--amber);
+            font-family: var(--font-display); font-weight: 400; letter-spacing: -0.03em;
+            font-size: 2.2rem; line-height: 1; color: var(--cream);
         }
+        .footer__monogram em, .cta-band__watermark em { font-style: italic; font-weight: 500; color: var(--amber); }
         .footer__info { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
         .footer__info a { color: rgba(255,255,255,0.75); border-bottom: 1px solid rgba(255,255,255,0.2); transition: color var(--dur-fast) var(--ease); }
         .footer__info a:hover { color: var(--amber-light); }
@@ -944,6 +947,7 @@
     </section>
 
     <!-- FAQ -->
+    <div class="closing">
     <section class="section faq" id="faq">
         <div class="faq__container">
             <div class="reveal">
@@ -969,7 +973,7 @@
     <section class="cta-band">
         <div class="cta-band__bg" aria-hidden="true"></div>
         <div class="grain" aria-hidden="true"></div>
-        <span class="cta-band__watermark" aria-hidden="true">Ns</span>
+        <span class="cta-band__watermark" aria-hidden="true">N<em>s</em></span>
         <div class="cta-band__content reveal">
             <h2>Ready to find your<br>family doctor?</h2>
             <p>Dr. Syed is accepting new patients of all ages in Whitby and across Durham Region.</p>
@@ -980,12 +984,13 @@
         </div>
     </section>
     </div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="footer" role="contentinfo">
         <div class="footer__inner">
             <div class="footer__brand">
-                <span class="footer__monogram" aria-hidden="true">Ns</span>
+                <span class="footer__monogram" aria-hidden="true">N<em>s</em></span>
                 <div class="footer__info">
                     <strong style="color: rgba(255,255,255,0.85);">Dr. Nihaad Syed</strong> · <a href="https://www.whitbyclinic.ca" target="_blank" rel="noopener">Whitby Clinic</a><br>
                     200 Brock Street North, Whitby, ON L1N 4H5<br>
