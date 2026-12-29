@@ -445,6 +445,12 @@
         .roof__list small { display: block; font-family: var(--font-body); font-size: 0.76rem; letter-spacing: 0.02em; color: rgba(255,255,255,0.55); margin-top: 0.2rem; }
         .amp { font-family: var(--font-display); font-style: italic; color: var(--amber-light); }
 
+        /* Watercolour of the building. The paper is painted in the section's own background colour (#FDFCFA), so keep the two the same. */
+        .roof__intro { margin-bottom: 0; position: relative; z-index: 1; }
+        .roof__building { margin: 1rem -1.25rem 0.75rem; }
+        .roof__building img { display: block; width: 100%; height: auto; }
+        @media (min-width: 761px) { .roof__building { margin: -3rem 2rem 1rem; } }
+
         /* SERVICES */
         .services { background: var(--cream); }
         .services__intro { max-width: var(--content-narrow); margin-bottom: 2.5rem; }
@@ -872,6 +878,7 @@
                 <h2 class="section__heading">Under one roof</h2>
                 <div class="divider"></div>
             </div>
+            <figure class="roof__building"><img src="img/clinic-autumn.webp" alt="Watercolour painting of the Whitby Clinic building at 200 Brock Street North in autumn" width="1088" height="608" loading="lazy" decoding="async"></figure>
             <div class="panel roof__panel reveal">
                 <p class="roof__plate"><span class="roof__plate-line">Whitby Clinic</span><span class="roof__plate-dot"> &middot; </span><span class="roof__plate-line">200 Brock Street North</span></p>
                 <ul class="roof__list">
